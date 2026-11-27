@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paco Picasso · Salón</title>
+<meta name="description" content="Paco Picasso Estilista. Mira nuestros trabajos y agenda por WhatsApp.">
+<meta name="theme-color" content="#111111">
+<meta property="og:title" content="Paco Picasso · Salón">
+<meta property="og:description" content="Mira nuestros trabajos y agenda tu cita.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#ecebe6;
+    --bone-2:#e2e0d9;
+    --black:#111111;
+    --char:#1d1d1d;
+    --grey:#76746e;
+    --cobalt:#2f3cf5;
+    --chrome:#c9c7c0;
+    --sans:"Archivo", system-ui, -apple-system, sans-serif;
+    --serif:"Instrument Serif", Georgia, serif;
+    --pad:20px;
+    --r:18px;
+    --ease:cubic-bezier(.22,.8,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);background:#c8c6bf;color:var(--black);line-height:1.45;font-size:15px;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+
+  .app{max-width:460px;margin:0 auto;background:var(--bone);min-height:100vh;position:relative;overflow:hidden;padding-bottom:110px}
+  @media (min-width:600px){ body{padding:36px 0} .app{min-height:auto;border-radius:28px;box-shadow:0 40px 90px -40px rgba(0,0,0,.55)} }
+
+  /* placeholder media */
+  .ph{position:relative;background:#262626;overflow:hidden;display:flex;align-items:flex-end}
+  .ph::before{
+    content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .ph-label{position:relative;z-index:1;margin:14px;font:600 10px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(236,235,230,.5);font-stretch:110%}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+
+  .tbd-tag{display:inline-block;vertical-align:middle;margin-left:6px;font:700 8.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 6px 3px;border-radius:4px;background:var(--cobalt);color:#fff;font-stretch:100%}
+  body.hide-tbd .tbd-tag, body.hide-tbd .demo-strip{display:none}
+
+  .demo-strip{font-size:11px;padding:8px var(--pad);background:var(--cobalt);color:#fff;letter-spacing:.01em}
+
+  /* ---------- Header ---------- */
+  .head{background:var(--black);color:var(--bone);padding:18px var(--pad) 0;position:relative}
+  .head-row{display:flex;align-items:center;gap:12px}
+  .avatar{width:52px;height:52px;border-radius:50%;background:var(--bone);color:var(--black);display:grid;place-items:center;overflow:hidden;flex:none;
+    font:900 15px/1 var(--sans);font-stretch:125%;letter-spacing:-.02em}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .head-meta{flex:1;min-width:0}
+  .head-meta b{display:block;font-weight:700;font-size:14px}
+  .head-meta span{font-size:12.5px;color:#9a9891}
+  .icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid #3a3a3a;display:grid;place-items:center;transition:background .25s,border-color .25s}
+  .icon-btn:hover{background:#262626;border-color:#555}
+  .icon-btn svg{width:18px;height:18px}
+
+  .wordmark{margin:28px 0 0;font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.84;letter-spacing:-.04em;font-size:clamp(46px,14.2vw,70px)}
+  .wordmark span{display:block}
+  .wordmark i{display:block;text-align:right;margin-top:.12em;font:italic 400 .5em/1 var(--serif);text-transform:none;letter-spacing:0;color:var(--chrome);font-stretch:100%}
+  .head-tag{margin-top:16px;padding-bottom:22px;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:#a9a7a0}
+
+  /* ticker */
+  .ticker{background:var(--cobalt);color:#fff;overflow:hidden;white-space:nowrap;padding:11px 0;font:800 13px/1 var(--sans);font-stretch:118%;text-transform:uppercase;letter-spacing:.02em}
+  .ticker-track{display:inline-flex;animation:tick 26s linear infinite}
+  .ticker-track span{padding:0 18px;display:inline-flex;align-items:center;gap:18px}
+  .ticker-track span::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- Reel (gallery) ---------- */
+  .reel-wrap{padding:26px 0 6px}
+  .row-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 var(--pad);margin-bottom:14px}
+  .row-head h2{font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:22px;letter-spacing:-.02em}
+  .row-head h2 i{font:italic 400 24px/1 var(--serif);text-transform:none;letter-spacing:0}
+  .row-head .count{font:600 12px/1 var(--sans);color:var(--grey);font-variant-numeric:tabular-nums}
+  .reel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .reel::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 74%;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;position:relative;cursor:zoom-in;
+    transition:transform .5s var(--ease), opacity .5s var(--ease);transform:scale(.94);opacity:.6}
+  .slide.active{transform:none;opacity:1}
+  .slide .ph{position:absolute;inset:0}
+  .slide .s-cap{position:absolute;z-index:3;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+  .slide .s-cap b{font:italic 400 22px/1 var(--serif);font-weight:400}
+  .slide .s-cap span{font:700 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border-radius:999px;background:rgba(17,17,17,.55);backdrop-filter:blur(6px)}
+  .slide .ph-label{position:absolute;top:0;left:0}
+  .progress{margin:16px var(--pad) 0;height:2px;background:var(--bone-2);border-radius:2px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--black);width:0;transition:width .4s var(--ease)}
+
+  /* ---------- Social tiles ---------- */
+  .social{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;padding:26px var(--pad) 0}
+  .tile{border-radius:var(--r);padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:168px;position:relative;overflow:hidden;transition:transform .35s var(--ease)}
+  .tile:active{transform:scale(.98)}
+  .tile svg.ico{width:26px;height:26px}
+  .tile .t-net{font:900 26px/.9 var(--sans);font-stretch:120%;text-transform:uppercase;letter-spacing:-.03em}
+  .tile .t-handle{font-size:12px;opacity:.75;margin-top:6px;word-break:break-all}
+  .tile .t-go{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;transition:transform .35s var(--ease)}
+  .tile:hover .t-go{transform:rotate(-45deg)}
+  .tile-ig{background:var(--cobalt);color:#fff;grid-row:span 2}
+  .tile-ig .t-go{background:#fff;color:var(--cobalt)}
+  .tile-ig .ig-frame{margin:14px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+  .tile-ig .ig-frame i{aspect-ratio:1;background:rgba(255,255,255,.16);border-radius:3px}
+  .tile-ig .ig-frame i:nth-child(2n){background:rgba(255,255,255,.26)}
+  .tile-tt{background:var(--black);color:#fff;min-height:auto}
+  .tile-tt .t-go{background:var(--bone);color:var(--black)}
+  .tile-fb{background:var(--bone-2);color:var(--black);min-height:auto}
+  .tile-fb .t-go{background:var(--black);color:#fff}
+  .tile-tt .t-net,.tile-fb .t-net{font-size:19px}
+
+  /* ---------- Tabs ---------- */
+  .tabs-wrap{margin-top:30px}
+  .tabs{position:sticky;top:0;z-index:20;background:var(--bone);padding:10px var(--pad);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;padding:10px 15px;border-radius:999px;border:1.5px solid var(--black);font:700 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;transition:background .25s,color .25s}
+  .tab[aria-selected="true"]{background:var(--black);color:var(--bone)}
+  .panels{padding:8px var(--pad) 0}
+  .panel{display:none;animation:fade .45s var(--ease)}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}}
+
+  /* About in panel */
+  .about{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start;margin-top:12px}
+  .about .ph{aspect-ratio:1;border-radius:50%}
+  .about .ph-label{font-size:8px;margin:0;position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .about h3{font:italic 400 26px/1.05 var(--serif)}
+  .about p{font-size:14px;color:#3c3b38;margin-top:8px}
+
+  /* Services */
+  .svc{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .svc-item{border-radius:14px;background:#fff;padding:16px;display:flex;align-items:center;gap:14px}
+  .svc-item .n{font:900 13px/1 var(--sans);font-stretch:125%;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bone);flex:none}
+  .svc-item .t{flex:1;min-width:0}
+  .svc-item .t b{display:block;font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:15px;letter-spacing:-.01em}
+  .svc-item .t small{font-size:12px;color:var(--grey)}
+  .svc-item .p{font:italic 400 17px/1 var(--serif);color:var(--grey);flex:none}
+  .svc-foot{margin-top:14px;font-size:12px;color:var(--grey)}
+
+  /* Promo */
+  .promo{margin-top:12px;border-radius:var(--r);background:var(--black);color:var(--bone);padding:22px 20px 20px;position:relative;overflow:hidden}
+  .promo .badge{display:inline-block;background:var(--cobalt);color:#fff;font:800 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+  .promo h3{margin:16px 0 8px;font:900 30px/.95 var(--sans);font-stretch:118%;text-transform:uppercase;letter-spacing:-.03em}
+  .promo h3 i{font:italic 400 1em/1 var(--serif);text-transform:none;letter-spacing:0;color:var(--chrome)}
+  .promo p{font-size:13.5px;color:#a9a7a0;max-width:34ch}
+  .promo .cta{margin-top:18px;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:var(--bone);color:var(--black);font:800 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+  .promo .ring{position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;border:1.5px solid #2e2e2e}
+  .promo .ring::after{content:"";position:absolute;inset:22px;border-radius:50%;border:1.5px solid #2e2e2e}
+
+  /* Hours */
+  .hours{margin-top:12px;background:#fff;border-radius:14px;overflow:hidden}
+  .h-row{display:flex;justify-content:space-between;align-items:center;padding:15px 16px;font-size:14px}
+  .h-row + .h-row{border-top:1px solid var(--bone)}
+  .h-row b{font-weight:700}
+  .h-row.today{background:var(--black);color:var(--bone)}
+  .h-row.today b::after{content:"Hoy";margin-left:8px;font:800 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:var(--cobalt);color:#fff;vertical-align:middle}
+
+  /* Location */
+  .loc{margin-top:12px;border-radius:var(--r);background:var(--bone-2);overflow:hidden}
+  .loc-map{height:132px;position:relative;background:
+      linear-gradient(90deg, transparent 47%, #d4d2ca 47% 53%, transparent 53%) 0 0/86px 86px,
+      linear-gradient(0deg, transparent 47%, #d4d2ca 47% 53%, transparent 53%) 0 0/86px 86px,
+      linear-gradient(32deg, transparent 49%, #cfcdc5 49% 51%, transparent 51%) 0 0/100% 100%;
+    background-color:#dcdad3}
+  .loc-map .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-70%);width:38px;height:38px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--cobalt);box-shadow:0 8px 18px -6px rgba(47,60,245,.6)}
+  .loc-map .pin::after{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff}
+  .loc-body{padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .loc-body address{font-style:normal;font-weight:700;font-size:15px}
+  .loc-body small{display:block;font-weight:400;font-size:12px;color:var(--grey);margin-top:3px}
+  .loc-body a{flex:none;padding:12px 14px;border-radius:999px;background:var(--black);color:var(--bone);font:800 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+
+  .credit{text-align:center;font-size:10.5px;color:#9a988f;padding:44px var(--pad) 8px;letter-spacing:.04em}
+
+  /* ---------- Dock ---------- */
+  .dock{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+    width:min(calc(100% - 24px), 436px);background:rgba(17,17,17,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-radius:999px;padding:6px;display:flex;align-items:center;gap:4px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+  .dock button{width:50px;height:50px;border-radius:50%;color:var(--bone);display:grid;place-items:center;transition:background .2s}
+  .dock button:hover{background:#2a2a2a}
+  .dock button svg{width:20px;height:20px}
+  .dock .wa{flex:1;height:50px;border-radius:999px;background:var(--bone);color:var(--black);display:flex;align-items:center;justify-content:center;gap:10px;
+    font:800 13px/1 var(--sans);letter-spacing:.03em;text-transform:uppercase;font-stretch:110%;transition:background .25s}
+  .dock .wa:hover{background:#fff}
+  .dock .wa svg{width:20px;height:20px}
+  .dock .wa .pulse{width:8px;height:8px;border-radius:50%;background:#25d366;position:relative}
+  .dock .wa .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:pulse 2s ease-out infinite}
+  @keyframes pulse{to{transform:scale(2.8);opacity:0}}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;z-index:60;background:#0b0b0b;display:none;flex-direction:column;color:var(--bone)}
+  .lb.open{display:flex}
+  .lb-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+  .lb-bars{display:flex;gap:4px;flex:1;margin-right:14px}
+  .lb-bars i{flex:1;height:2.5px;border-radius:2px;background:#333}
+  .lb-bars i.on{background:var(--bone)}
+  .lb-top button{width:42px;height:42px;display:grid;place-items:center}
+  .lb-stage{flex:1;position:relative;margin:0 12px;border-radius:var(--r);overflow:hidden;touch-action:pan-y}
+  .lb-stage .ph{position:absolute;inset:0}
+  .lb-stage .tap{position:absolute;top:0;bottom:0;width:35%;z-index:5}
+  .lb-stage .tap.l{left:0}.lb-stage .tap.r{right:0}
+  .lb-cap{padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center}
+  .lb-cap b{font:italic 400 24px/1 var(--serif)}
+  .lb-cap a{padding:11px 14px;border-radius:999px;background:var(--cobalt);color:#fff;font:800 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+
+  .toast{position:fixed;z-index:70;left:50%;bottom:96px;transform:translate(-50%,16px);opacity:0;background:var(--cobalt);color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;max-width:min(90vw,380px);text-align:center;transition:.35s var(--ease);pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .rise{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease), transform .8s var(--ease)}
+  .rise.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .rise{opacity:1;transform:none}
+    .ticker-track,.pulse::after{animation:none!important}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<main class="app">
+
+  <div class="demo-strip">Demostración: lo marcado como <b>Provisional</b> se reemplaza con datos y fotos reales del salón.</div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="head-row">
+      <div class="avatar" id="avatar" aria-label="Logotipo">PP</div>
+      <div class="head-meta">
+        <b>Paco Picasso</b>
+        <span>@pacopicassoestilista</span>
+      </div>
+      <button class="icon-btn" id="shareTop" aria-label="Compartir tarjeta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+      </button>
+    </div>
+    <h1 class="wordmark"><span>Paco</span><span>Picasso</span><i>estilista</i></h1>
+    <div class="head-tag"><span id="tagline"></span><span>Salón</span></div>
+  </header>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <!-- REEL -->
+  <section class="reel-wrap rise">
+    <div class="row-head"><h2>Trabajos <i>recientes</i></h2><span class="count" id="reelCount">01 / 06</span></div>
+    <div class="reel" id="reel"></div>
+    <div class="progress"><i id="reelBar"></i></div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="social rise" aria-label="Redes sociales">
+    <a class="tile tile-ig js-social" data-net="instagram" target="_blank" rel="noopener">
+      <span class="t-go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg>
+      <div class="ig-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div><div class="t-net">Insta&shy;gram</div><div class="t-handle">@pacopicassoestilista</div></div>
+    </a>
+    <a class="tile tile-tt js-social" data-net="tiktok" target="_blank" rel="noopener">
+      <span class="t-go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      <div><div class="t-net">TikTok</div><div class="t-handle">@pacopicassosalon</div></div>
+    </a>
+    <a class="tile tile-fb js-social" data-net="facebook" target="_blank" rel="noopener">
+      <span class="t-go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.45 18.63.07 12 .07S0 5.45 0 12.07c0 5.99 4.39 10.95 10.13 11.85v-8.38H7.08v-3.47h3.05V9.43c0-3 1.79-4.67 4.53-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.52c-1.49 0-1.96.93-1.96 1.88v2.25h3.33l-.53 3.47h-2.8v8.38C19.61 23.03 24 18.06 24 12.07z"/></svg>
+      <div><div class="t-net">Facebook</div><div class="t-handle">Paco Picasso Estilista</div></div>
+    </a>
+  </section>
+
+  <!-- TABS -->
+  <section class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="Información">
+      <button class="tab" role="tab" aria-selected="true"  aria-controls="p-servicios" id="t-servicios">Servicios</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-paco" id="t-paco">Paco</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-promo" id="t-promo">Promos</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-visita" id="t-visita">Horario y ubicación</button>
+    </div>
+
+    <div class="panels">
+      <div class="panel on" role="tabpanel" id="p-servicios" aria-labelledby="t-servicios">
+        <div class="svc" id="svcList"></div>
+        <p class="svc-foot" id="svcFoot"></p>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-paco" aria-labelledby="t-paco">
+        <div class="about">
+          <div class="ph" data-img="portrait"><span class="ph-label">Retrato pendiente</span></div>
+          <div><h3 id="aboutTitle"></h3><p id="aboutText"></p></div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-promo" aria-labelledby="t-promo">
+        <div class="promo" id="promo"></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-visita" aria-labelledby="t-visita">
+        <div class="hours" id="hours"></div>
+        <div class="loc">
+          <div class="loc-map" aria-hidden="true"><span class="pin"></span></div>
+          <div class="loc-body">
+            <address id="address"></address>
+            <a id="mapLink" target="_blank" rel="noopener">Abrir mapa</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="credit">Demostración desarrollada por MSTech Digital</p>
+</main>
+
+<!-- DOCK -->
+<nav class="dock" aria-label="Acciones">
+  <button id="saveContact" aria-label="Guardar contacto">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.7-3.5 3.3-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9M18 14v6M15 17h6"/></svg>
+  </button>
+  <button id="shareCard" aria-label="Compartir">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg>
+  </button>
+  <a class="wa js-wa" href="#" data-msg="booking">
+    <span class="pulse"></span>
+    Agendar por WhatsApp
+  </a>
+</nav>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galería">
+  <div class="lb-top"><div class="lb-bars" id="lbBars"></div><button id="lbClose" aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="lb-stage" id="lbStage"></div>
+  <div class="lb-cap"><b id="lbCap"></b><a href="#" class="js-wa" data-msg="look">Quiero este look</a></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================================
+   CONFIGURACIÓN — reemplaza aquí los datos reales del salón.
+   Los campos con  tbd:true  muestran la etiqueta «Provisional».
+   Fotos: archivos optimizados (WebP, ≤1600 px) junto a este HTML.
+   ========================================================================== */
+const CONFIG = {
+  showDemoMarks: true,
+  name: "Paco Picasso",
+  title: "Estilista",
+  logo: "",
+
+  whatsapp: "",                 // solo dígitos con lada país, ej. "52XXXXXXXXXX"
+  phone: "",
+  email: "",
+
+  social: {
+    facebook:  "https://www.facebook.com/share/1F1ZGS7uP4/?mibextid=wwXIfr",
+    instagram: "https://www.instagram.com/pacopicassoestilista",
+    tiktok:    "https://www.tiktok.com/@pacopicassosalon"
+  },
+
+  tagline: { text: "Frase del salón", tbd: true },
+  ticker: ["@pacopicassoestilista", "@pacopicassosalon", "Agenda por WhatsApp", "Paco Picasso Estilista"],
+
+  gallery: [
+    { src: "", caption: "Look 01" },
+    { src: "", caption: "Look 02" },
+    { src: "", caption: "Look 03" },
+    { src: "", caption: "Look 04" },
+    { src: "", caption: "Look 05" },
+    { src: "", caption: "Look 06" }
+  ],
+
+  about: {
+    title: "Presentación del estilista",
+    text: "Breve texto sobre Paco: trayectoria, especialidad y estilo de trabajo. Se redactará con la información que comparta el salón.",
+    portrait: "",
+    tbd: true
+  },
+
+  servicesFoot: "Precios y duración se confirman por WhatsApp.",
+  services: [
+    { name: "Corte",               note: "Detalle por confirmar", price: "Consultar", tbd: true },
+    { name: "Color",               note: "Detalle por confirmar", price: "Consultar", tbd: true },
+    { name: "Peinado",             note: "Detalle por confirmar", price: "Consultar", tbd: true },
+    { name: "Tratamiento capilar", note: "Detalle por confirmar", price: "Consultar", tbd: true }
+  ],
+
+  promo: {
+    badge: "Promo del mes",
+    title: "Espacio para la promo",
+    titleAccent: "vigente",
+    text: "Aquí se publicará la promoción activa, con vigencia y condiciones reales del salón.",
+    cta: "Apartar mi lugar",
+    tbd: true
+  },
+
+  hours: [
+    { label: "Lunes a viernes", days:[1,2,3,4,5], time: "Por confirmar", tbd: true },
+    { label: "Sábado",          days:[6],         time: "Por confirmar", tbd: true },
+    { label: "Domingo",         days:[0],         time: "Por confirmar", tbd: true }
+  ],
+
+  address: { line: "Dirección del salón", detail: "Pendiente de confirmar", tbd: true },
+  mapsUrl: "",
+  mapsQuery: "Paco Picasso Estilista",
+
+  messages: {
+    booking: "Hola, quiero agendar una cita con Paco Picasso.",
+    promo:   "Hola, me interesa la promoción del mes.",
+    look:    "Hola, vi un trabajo en su tarjeta digital y me gustaría un look similar."
+  }
+};
+
+/* ========================================================================== */
+(function(){
+  const $ = (s, c=document) => c.querySelector(s);
+  const $$ = (s, c=document) => [...c.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const tag = on => on ? '<span class="tbd-tag">Provisional</span>' : '';
+  const pad = n => String(n).padStart(2,'0');
+  if (!CONFIG.showDemoMarks) document.body.classList.add('hide-tbd');
+
+  function fillPh(el, src, alt){
+    if (!src || !el) return;
+    const img = new Image(); img.loading='lazy'; img.decoding='async'; img.alt = alt||''; img.src = src; el.appendChild(img);
+  }
+
+  /* Header */
+  if (CONFIG.logo) $('#avatar').innerHTML = `<img src="${esc(CONFIG.logo)}" alt="Logotipo ${esc(CONFIG.name)}">`;
+  $('#tagline').innerHTML = esc(CONFIG.tagline.text) + tag(CONFIG.tagline.tbd);
+  const tk = CONFIG.ticker.map(t => `<span>${esc(t)}</span>`).join('');
+  $('#ticker').innerHTML = tk + tk;
+
+  /* Reel */
+  const G = CONFIG.gallery;
+  const reel = $('#reel');
+  reel.innerHTML = G.map((g,i) => `
+    <figure class="slide${i===0?' active':''}" data-i="${i}" tabindex="0" role="button" aria-label="Ver ${esc(g.caption)}">
+      <div class="ph"><span class="ph-label">${g.src ? '' : 'Foto de trabajo · pendiente'}</span></div>
+      <figcaption class="s-cap"><b>${esc(g.caption)}</b><span>${pad(i+1)}</span></figcaption>
+    </figure>`).join('');
+  $$('.slide', reel).forEach((el,i) => fillPh($('.ph',el), G[i].src, G[i].caption));
+
+  const slides = $$('.slide', reel);
+  function setActive(i){
+    slides.forEach((s,k) => s.classList.toggle('active', k===i));
+    $('#reelCount').textContent = `${pad(i+1)} / ${pad(G.length)}`;
+    $('#reelBar').style.width = ((i+1)/G.length*100) + '%';
+  }
+  setActive(0);
+  const rio = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.intersectionRatio > .6) setActive(+e.target.dataset.i); });
+  }, {root: reel, threshold:[.6]});
+  slides.forEach(s => rio.observe(s));
+
+  /* Services */
+  $('#svcList').innerHTML = CONFIG.services.map((s,i) => `
+    <div class="svc-item">
+      <span class="n">${pad(i+1)}</span>
+      <span class="t"><b>${esc(s.name)}${tag(s.tbd)}</b><small>${esc(s.note)}</small></span>
+      <span class="p">${esc(s.price)}</span>
+    </div>`).join('');
+  $('#svcFoot').textContent = CONFIG.servicesFoot;
+
+  /* About */
+  $('#aboutTitle').textContent = CONFIG.about.title;
+  $('#aboutText').innerHTML = esc(CONFIG.about.text) + tag(CONFIG.about.tbd);
+  fillPh($('[data-img="portrait"]'), CONFIG.about.portrait, 'Retrato de ' + CONFIG.name);
+
+  /* Promo */
+  const p = CONFIG.promo;
+  $('#promo').innerHTML = `
+    <span class="ring" aria-hidden="true"></span>
+    <span class="badge">${esc(p.badge)}</span>${tag(p.tbd)}
+    <h3>${esc(p.title)} <i>${esc(p.titleAccent)}</i></h3>
+    <p>${esc(p.text)}</p>
+    <a href="#" class="cta js-wa" data-msg="promo">${esc(p.cta)} →</a>`;
+
+  /* Hours & map */
+  const today = new Date().getDay();
+  $('#hours').innerHTML = CONFIG.hours.map(h => `
+    <div class="h-row${h.days.includes(today)?' today':''}"><b>${esc(h.label)}</b><span>${esc(h.time)}${tag(h.tbd)}</span></div>`).join('');
+  $('#address').innerHTML = `${esc(CONFIG.address.line)}${tag(CONFIG.address.tbd)}<small>${esc(CONFIG.address.detail)}</small>`;
+  $('#mapLink').href = CONFIG.mapsUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.mapsQuery);
+
+  /* Socials */
+  $$('.js-social').forEach(a => a.href = CONFIG.social[a.dataset.net]);
+
+  /* Tabs */
+  const tabs = $$('.tab');
+  function selectTab(t){
+    tabs.forEach(x => { const on = x===t; x.setAttribute('aria-selected', on); x.tabIndex = on?0:-1; $('#'+x.getAttribute('aria-controls')).classList.toggle('on', on); });
+    t.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+  }
+  tabs.forEach((t,i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      if (e.key==='ArrowRight'||e.key==='ArrowLeft'){ const n = tabs[(i + (e.key==='ArrowRight'?1:-1) + tabs.length) % tabs.length]; selectTab(n); n.focus(); }
+    });
+  });
+
+  /* Toast */
+  let tt;
+  function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2800); }
+
+  /* WhatsApp */
+  function bindWA(root=document){
+    $$('.js-wa', root).forEach(a => {
+      if (a.dataset.bound) return; a.dataset.bound = 1;
+      a.addEventListener('click', e => {
+        const base = CONFIG.messages[a.dataset.msg] || CONFIG.messages.booking;
+        const msg = a.dataset.msg==='look' ? `${base} (${G[cur].caption})` : base;
+        if (!CONFIG.whatsapp){ e.preventDefault(); toast('Demostración: el número de WhatsApp se configurará con el dato real del salón.'); return; }
+        e.preventDefault();
+        window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      });
+    });
+  }
+
+  /* vCard */
+  $('#saveContact').addEventListener('click', () => {
+    const L = ['BEGIN:VCARD','VERSION:3.0','N:Picasso;Paco;;;',`FN:${CONFIG.name} · ${CONFIG.title}`,`ORG:${CONFIG.name} Estilista`,`TITLE:${CONFIG.title}`];
+    if (CONFIG.phone) L.push(`TEL;TYPE=CELL:${CONFIG.phone}`);
+    if (CONFIG.email) L.push(`EMAIL:${CONFIG.email}`);
+    if (!CONFIG.address.tbd) L.push(`ADR;TYPE=WORK:;;${CONFIG.address.line};;;;`);
+    L.push(`URL:${location.href.split('#')[0]}`);
+    Object.entries(CONFIG.social).forEach(([k,v]) => L.push(`X-SOCIALPROFILE;TYPE=${k}:${v}`));
+    L.push(`NOTE:Instagram ${CONFIG.social.instagram} · TikTok ${CONFIG.social.tiktok}`,'END:VCARD');
+    const url = URL.createObjectURL(new Blob([L.join('\r\n')], {type:'text/vcard;charset=utf-8'}));
+    const a = document.createElement('a'); a.href=url; a.download='Paco-Picasso-Estilista.vcf'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    toast('Contacto descargado. Ábrelo para guardarlo.');
+  });
+
+  /* Share */
+  async function share(){
+    const d = {title:`${CONFIG.name} · Salón`, text:'Mira el trabajo de Paco Picasso y agenda tu cita', url:location.href.split('#')[0]};
+    if (navigator.share){ try{ await navigator.share(d); }catch(e){} return; }
+    try{ await navigator.clipboard.writeText(d.url); toast('Enlace copiado.'); }catch(e){ prompt('Copia este enlace:', d.url); }
+  }
+  $('#shareCard').addEventListener('click', share);
+  $('#shareTop').addEventListener('click', share);
+
+  /* Lightbox — stories style */
+  const lb = $('#lb'), stage = $('#lbStage');
+  let cur = 0, lastFocus;
+  $('#lbBars').innerHTML = G.map(()=>'<i></i>').join('');
+  function render(){
+    const g = G[cur];
+    stage.innerHTML = `<div class="ph"><span class="ph-label">${g.src?'':'Foto de trabajo · pendiente'}</span></div><span class="tap l"></span><span class="tap r"></span>`;
+    fillPh($('.ph',stage), g.src, g.caption);
+    $('#lbCap').textContent = g.caption;
+    $$('#lbBars i').forEach((b,k) => b.classList.toggle('on', k<=cur));
+    $('.tap.l',stage).onclick = () => go(-1);
+    $('.tap.r',stage).onclick = () => go(1);
+  }
+  const go = d => { cur = (cur + d + G.length) % G.length; render(); };
+  function open(i){ lastFocus=document.activeElement; cur=i; render(); lb.classList.add('open'); document.body.style.overflow='hidden'; $('#lbClose').focus(); }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; lastFocus&&lastFocus.focus(); }
+  slides.forEach(s => {
+    s.addEventListener('click', () => open(+s.dataset.i));
+    s.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(+s.dataset.i); } });
+  });
+  $('#lbClose').onclick = close;
+  document.addEventListener('keydown', e => { if(!lb.classList.contains('open')) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); });
+  let sx=null, sy=null;
+  stage.addEventListener('touchstart', e => { sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
+  stage.addEventListener('touchend', e => {
+    if(sx===null) return; const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if (dy > 90 && Math.abs(dx) < 60) close(); else if (Math.abs(dx) > 40) go(dx<0?1:-1);
+    sx=sy=null;
+  });
+
+  bindWA();
+
+  /* Rise */
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+  $$('.rise').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
